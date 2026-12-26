@@ -1,5 +1,12 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Heart, Music, VolumeX, Sparkles, ArrowDown } from 'lucide-react';
+import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react';
+import {
+  Heart,
+  Music,
+  VolumeX,
+  Sparkles,
+  ArrowDown,
+  SkipForward,
+} from 'lucide-react';
 import GiftEntranceCurtain from './components/GiftEntranceCurtain';
 import TouchSparkleTrail from './components/TouchSparkleTrail';
 import FloatingPetals from './components/FloatingPetals';
@@ -12,6 +19,30 @@ import LuxuryBirthdayCake from './components/LuxuryBirthdayCake';
 import { getLoadedPhotos, getCustomAudioTrack } from './utils/loadPhotos';
 import { musicBox } from './utils/romanticMusicBox';
 import { siteContent } from './letterConfig';
+
+const STUDIO_PIANO_TRACKS = [
+  {
+    id: 'clair-de-lune',
+    label: 'Moonlit Piano',
+    src: '/music/clair-de-lune.mp3',
+    startOffset: 2.6,
+    targetVolume: 0.55,
+  },
+  {
+    id: 'gymnopedie',
+    label: 'Enchanted Garden',
+    src: '/music/gymnopedie.mp3',
+    startOffset: 0,
+    targetVolume: 0.52,
+  },
+  {
+    id: 'nocturne',
+    label: 'Romantic Nocturne',
+    src: '/music/nocturne.mp3',
+    startOffset: 0.2,
+    targetVolume: 0.48,
+  },
+];
 
 function BunnyHeartCrest() {
   return (
@@ -38,7 +69,6 @@ function BunnyHeartCrest() {
         strokeOpacity="0.18"
         strokeWidth="0.9"
       />
-      {/* Delicate bunny ears above heart */}
       <path
         d="M40.5 34C37.8 22.8 39.2 15.2 42.8 15.2C45.9 15.2 47.2 22.5 47.1 32.5"
         stroke="currentColor"
@@ -51,7 +81,6 @@ function BunnyHeartCrest() {
         strokeWidth="1.75"
         strokeLinecap="round"
       />
-      {/* Centerpiece heart */}
       <path
         d="M48 70C48 70 28.5 57.2 28.5 43.2C28.5 37.1 33.3 32.5 39.2 32.5C43 32.5 46.2 34.5 48 37.3C49.8 34.5 53 32.5 56.8 32.5C62.7 32.5 67.5 37.1 67.5 43.2C67.5 57.2 48 70 48 70Z"
         fill="rgba(232, 160, 168, 0.24)"
@@ -66,48 +95,115 @@ function BunnyHeartCrest() {
 export default function App() {
   const photos = getLoadedPhotos();
   const customAudioUrl = getCustomAudioTrack();
+
+  const playlist = useMemo(() => {
+    if (customAudioUrl) {
+      return [
+        {
+          id: 'custom-song',
+          label: 'Our Song',
+          src: customAudioUrl,
+          startOffset: 0,
+          targetVolume: 0.55,
+        },
+        ...STUDIO_PIANO_TRACKS,
+      ];
+    }
+    return STUDIO_PIANO_TRACKS;
+  }, [customAudioUrl]);
+
   const audioRef = useRef(null);
+  const fadeTimerRef = useRef(null);
+  const [trackIndex, setTrackIndex] = useState(0);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+
+  const currentTrack = playlist[trackIndex] || playlist[0];
 
   const coverPhoto =
     photos.find((p) => p.type === 'image' && p.isCover) ||
     photos.find((p) => p.type === 'image') ||
     null;
 
+  const clearFadeTimer = () => {
+    if (fadeTimerRef.current) {
+      window.clearInterval(fadeTimerRef.current);
+      fadeTimerRef.current = null;
+    }
+  };
+
   useEffect(() => {
     return () => {
+      clearFadeTimer();
       musicBox.stop();
     };
   }, []);
 
+  const playCurrentTrackSmoothly = useCallback(
+    (track, resetToOffset = false) => {
+      const audio = audioRef.current;
+      if (!audio) return;
+
+      // Unlock Web Audio context quietly for interactive star/candle chimes
+      musicBox.ensureContext();
+
+      clearFadeTimer();
+      if (resetToOffset || audio.currentTime < (track.startOffset || 0)) {
+        try {
+          audio.currentTime = track.startOffset || 0;
+        } catch {
+          // Ignore if metadata hasn't finished seeking yet
+        }
+      }
+
+      const goalVol = track.targetVolume ?? 0.52;
+      audio.volume = 0.04;
+
+      audio
+        .play()
+        .then(() => {
+          setIsMusicPlaying(true);
+          fadeTimerRef.current = window.setInterval(() => {
+            if (!audioRef.current) {
+              clearFadeTimer();
+              return;
+            }
+            const nextVol = Math.min(goalVol, audioRef.current.volume + 0.045);
+            audioRef.current.volume = nextVol;
+            if (nextVol >= goalVol) {
+              clearFadeTimer();
+            }
+          }, 90);
+        })
+        .catch(() => {});
+    },
+    []
+  );
+
   const startMusicSoftly = () => {
     if (isMusicPlaying) return;
-    if (customAudioUrl && audioRef.current) {
-      audioRef.current
-        .play()
-        .then(() => setIsMusicPlaying(true))
-        .catch(() => {});
-    } else {
-      musicBox.start();
-      setIsMusicPlaying(true);
-    }
+    playCurrentTrackSmoothly(currentTrack, false);
   };
 
   const toggleMusic = () => {
-    if (customAudioUrl && audioRef.current) {
-      if (isMusicPlaying) {
-        audioRef.current.pause();
-        setIsMusicPlaying(false);
-      } else {
-        audioRef.current
-          .play()
-          .then(() => setIsMusicPlaying(true))
-          .catch(() => {});
-      }
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (isMusicPlaying) {
+      clearFadeTimer();
+      audio.pause();
+      setIsMusicPlaying(false);
     } else {
-      const playing = musicBox.toggle();
-      setIsMusicPlaying(playing);
+      playCurrentTrackSmoothly(currentTrack, false);
     }
+  };
+
+  const switchNextTrack = () => {
+    const nextIdx = (trackIndex + 1) % playlist.length;
+    setTrackIndex(nextIdx);
+    const nextTrack = playlist[nextIdx];
+    // Wait one tick for React to update <audio src={...}> then start smoothly
+    window.setTimeout(() => {
+      playCurrentTrackSmoothly(nextTrack, true);
+    }, 40);
   };
 
   const scrollToSection = (id) => {
@@ -126,28 +222,56 @@ export default function App() {
       {/* Ambient Floating Rose Petals & Gold Sparkles */}
       <FloatingPetals />
 
-      {customAudioUrl && (
-        <audio ref={audioRef} src={customAudioUrl} loop preload="auto" />
-      )}
+      <audio
+        ref={audioRef}
+        src={currentTrack.src}
+        loop
+        preload="auto"
+        onLoadedMetadata={() => {
+          if (
+            audioRef.current &&
+            currentTrack.startOffset &&
+            audioRef.current.currentTime < currentTrack.startOffset
+          ) {
+            audioRef.current.currentTime = currentTrack.startOffset;
+          }
+        }}
+      />
 
-      {/* Floating Glass Header */}
+      {/* Floating Glass Header & Studio Piano Player */}
       <header className="top-nav">
         <a href="#top" className="brand-mark">
           <Heart size={14} fill="currentColor" />
           <span>Dear Bunny</span>
         </a>
 
-        <button
-          type="button"
-          className={`music-pill ${isMusicPlaying ? 'is-playing' : ''}`}
-          onClick={toggleMusic}
-          aria-label={
-            isMusicPlaying ? 'Pause background melody' : 'Play soft birthday melody'
-          }
-        >
-          {isMusicPlaying ? <Music size={14} /> : <VolumeX size={14} />}
-          <span>{isMusicPlaying ? 'Melody Playing' : 'Play Soft Melody'}</span>
-        </button>
+        <div className="music-controls-group">
+          <button
+            type="button"
+            className={`music-pill ${isMusicPlaying ? 'is-playing' : ''}`}
+            onClick={toggleMusic}
+            aria-label={
+              isMusicPlaying ? 'Pause piano music' : 'Play romantic piano music'
+            }
+          >
+            {isMusicPlaying ? <Music size={14} /> : <VolumeX size={14} />}
+            <span>
+              {isMusicPlaying ? currentTrack.label : `Play ${currentTrack.label}`}
+            </span>
+          </button>
+
+          {playlist.length > 1 && (
+            <button
+              type="button"
+              className="music-next-btn"
+              onClick={switchNextTrack}
+              title="Switch romantic piano melody"
+              aria-label="Switch romantic piano melody"
+            >
+              <SkipForward size={14} />
+            </button>
+          )}
+        </div>
       </header>
 
       <main id="top">
