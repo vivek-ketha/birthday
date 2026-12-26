@@ -1,11 +1,19 @@
 /**
- * Personalize any text, love letter paragraphs, or photo captions here!
+ * Personalize any text, love letter paragraphs, love coupons, constellation notes, or captions here!
  */
 export const siteContent = {
   nickname: 'Bunny',
   salutation: 'My Dearest Bunny,',
   sender: 'Vivek',
   domainLabel: 'dearbunny.life',
+
+  entrance: {
+    badge: 'A Private World Crafted Just For You',
+    title: 'For My Dearest Bunny',
+    subtitle:
+      'Take a slow breath, turn up your sound gently, and unwrap your birthday surprise ♥',
+    cta: 'Unwrap Your Birthday Surprise',
+  },
 
   hero: {
     eyebrow: 'For My Fiancée • On Her Special Day',
@@ -14,13 +22,13 @@ export const siteContent = {
     subtitle:
       'Every day with you feels like a gift I never knew how to ask for. Today, the whole world gets to celebrate the day my favorite soul was born.',
     primaryCta: 'Open Your Birthday Letter',
-    secondaryCta: 'Our Photo Memories',
+    secondaryCta: 'Explore Your Surprises',
   },
 
   envelope: {
-    sectionLabel: 'Sealed With All My Love',
+    sectionLabel: 'Chapter I • Sealed With All My Love',
     heading: 'A Birthday Note Just For You',
-    hintClosed: 'Tap the golden wax seal to open your letter',
+    hintClosed: 'Tap the golden B ♥ V wax seal to break the seal & unfold your letter',
     hintOpen: 'Read slowly, my love ♥',
     waxMonogram: 'B ♥ V',
   },
@@ -36,16 +44,84 @@ export const siteContent = {
     ],
     closing: 'Forever & always yours,',
     signature: 'Vivek',
-    postscript: 'P.S. Scroll down — I gathered my favorite moments of you & us below ♥',
+    postscript:
+      'P.S. Keep scrolling, my love — I hid a few more birthday surprises for you below ♥',
+  },
+
+  journey: {
+    sectionLabel: 'Chapter II • Written In Our Stars',
+    heading: 'From First Hello To Forever',
+    subheading:
+      'Every chapter of my life became brighter the moment you walked into it.',
+    milestones: [
+      {
+        chapter: 'The Beginning',
+        title: 'The Moment My World Changed',
+        text: 'Before I even knew all the chapters waiting ahead of us, something quiet inside my heart already knew you were extraordinary.',
+      },
+      {
+        chapter: 'Falling Deeper',
+        title: 'Every Laugh & Quiet Conversation',
+        text: 'Somewhere between our longest talks and our simplest moments together, you became my favorite part of every single day.',
+      },
+      {
+        chapter: 'My Fiancée',
+        title: 'The Greatest Yes Of My Life',
+        text: 'Getting to call you my fiancée is my proudest joy — a promise that the best days of our lives are the ones we are building side by side.',
+      },
+      {
+        chapter: 'Today & Forever',
+        title: 'A Lifetime Of Birthdays Together',
+        text: 'Today I celebrate you — and every year from now on, I get to stand right beside you cheering for every dream in your heart.',
+      },
+    ],
+    flipSectionTitle: 'Six Little Truths About Loving You',
+    flipSectionHint: 'Tap any card to turn it over ♥',
+    flipCards: [
+      {
+        frontLabel: '01',
+        frontTitle: 'Your Smile',
+        backText:
+          'No matter how heavy or busy a day feels, one glimpse of your smile makes the entire world feel calm, warm, and effortless again.',
+      },
+      {
+        frontLabel: '02',
+        frontTitle: 'Your Gentle Heart',
+        backText:
+          'The way you care so deeply, love so purely, and notice the smallest details makes me admire you more with every passing day.',
+      },
+      {
+        frontLabel: '03',
+        frontTitle: 'Your Laugh',
+        backText:
+          'Making you laugh — that genuine, carefree laugh that lights up your eyes — will forever be my favorite mission in life.',
+      },
+      {
+        frontLabel: '04',
+        frontTitle: 'My Safe Place',
+        backText:
+          'Home stopped being a place on a map the day I met you. Wherever you are, right beside you is where I belong.',
+      },
+      {
+        frontLabel: '05',
+        frontTitle: 'My Fiancée',
+        backText:
+          'Every time I think of our future together, my heart fills with the quietest, deepest gratitude that I get to walk through life holding your hand.',
+      },
+      {
+        frontLabel: '06',
+        frontTitle: 'My Bunny, Always',
+        backText:
+          'Through every season, every adventure, and every birthday to come — you will always be my first thought, my softest love, and my forever.',
+      },
+    ],
   },
 
   gallery: {
-    sectionLabel: 'Captured Moments',
+    sectionLabel: 'Chapter III • Captured Moments',
     heading: 'Every Smile I Adore',
     subheading:
-      'Little snapshots of my favorite person in the world — tap any memory to hold it closer or play our slideshow.',
-    // Fallback romantic captions automatically cycled when a photo filename is generic (like IMG_1234.jpg).
-    // Tip: If you name a photo like "01 - Our First Coffee Date.jpg", it will automatically use "Our First Coffee Date" as the caption!
+      'Little snapshots of my favorite person in the world — tap any memory to hold it closer or play our romantic slideshow.',
     defaultCaptions: [
       'My favorite smile in the whole world',
       'A moment with you I want to keep forever',
@@ -58,34 +134,105 @@ export const siteContent = {
       'Here’s to a lifetime of moments like this',
       'Forever my Bunny ♥',
     ],
-    // Optional exact filename -> custom caption overrides (e.g. { 'IMG_1024.jpg': 'Our engagement day ♥' })
     customCaptions: {},
   },
 
-  reasons: [
-    {
-      title: 'Your Gentle Heart',
-      note: 'The kindness, warmth, and care you pour into everyone around you makes me fall deeper in love every day.',
-    },
-    {
-      title: 'Your Beautiful Smile',
-      note: 'No matter what kind of day it has been, one look at your smile turns everything light and effortless again.',
-    },
-    {
-      title: 'Our Forever Ahead',
-      note: 'Calling you my fiancée is my greatest pride — and growing old with you is the adventure I cannot wait for.',
-    },
-  ],
+  coupons: {
+    sectionLabel: 'Chapter IV • Golden Birthday Vouchers',
+    heading: 'Scratch The Gold Foil To Reveal',
+    subheading:
+      'Rub your finger (or cursor) across each 24K gold heart card to uncover three birthday promises waiting for you ✨',
+    items: [
+      {
+        id: 'voucher-1',
+        foilLabel: 'Scratch Gently • Gift I',
+        badge: 'Redeemable Anytime',
+        title: 'One Dream Dinner Date',
+        detail:
+          'Anywhere your heart craves — dressed up, candlelit, and planned down to the last detail by me.',
+      },
+      {
+        id: 'voucher-2',
+        foilLabel: 'Scratch Gently • Gift II',
+        badge: 'No Expiration • Forever',
+        title: 'Spontaneous Midnight Drive',
+        detail:
+          'Our favorite songs playing softly, your favorite sweet treat, and endless late-night talks under the stars.',
+      },
+      {
+        id: 'voucher-3',
+        foilLabel: 'Scratch Gently • Gift III',
+        badge: 'Unlimited Edition',
+        title: 'A Pamper & Princess Day',
+        detail:
+          'Zero worries, coffee or tea brought to you, forehead kisses on demand, and your wish as my command all day long.',
+      },
+    ],
+  },
+
+  constellation: {
+    sectionLabel: 'Chapter V • Under Your Birthday Sky',
+    heading: 'Written In The Stars For Bunny',
+    subheading:
+      'Tap each glowing golden star in the night sky to trace our heart constellation and reveal what the stars whisper about you ✨',
+    completeHeading: 'Our Celestial Heart Is Complete ♥',
+    completeNote:
+      'Out of billions of stars and billions of souls, my universe aligned the day it led me to you.',
+    stars: [
+      {
+        x: 50,
+        y: 30,
+        note: 'Out of 8 billion souls in this universe, my heart recognized yours as home.',
+      },
+      {
+        x: 33,
+        y: 19,
+        note: 'You are the quiet wish my heart made long before we ever met.',
+      },
+      {
+        x: 20,
+        y: 35,
+        note: 'Even on the darkest nights, your love is the warmest light in my sky.',
+      },
+      {
+        x: 29,
+        y: 57,
+        note: 'Every day beside you feels brighter, softer, and fuller of meaning.',
+      },
+      {
+        x: 50,
+        y: 78,
+        note: 'My favorite forever is the one written right beside your name.',
+      },
+      {
+        x: 71,
+        y: 57,
+        note: 'You turn ordinary days into memories I want to hold onto for life.',
+      },
+      {
+        x: 80,
+        y: 35,
+        note: 'Happy Birthday, my shining star, my fiancée, my Dearest Bunny ♥',
+      },
+      {
+        x: 67,
+        y: 19,
+        note: 'Here is to loving you beneath every starry sky for the rest of our lives.',
+      },
+    ],
+  },
 
   wish: {
-    sectionLabel: 'One More Birthday Surprise',
-    heading: 'Close Your Eyes & Make a Wish, Bunny',
+    sectionLabel: 'Finale • Make Your Birthday Wish',
+    heading: 'Close Your Eyes & Blow Out Your Candles, Bunny',
     prompt:
-      'Take a quiet breath, make a birthday wish from the bottom of your heart, and tap the candle flame below to blow it out ✨',
-    buttonBefore: 'Blow Out Your Birthday Candle',
-    buttonAfter: 'Light the Candle Again ✨',
-    revealedTitle: 'Happy Birthday, My Love ♥',
+      'Make a birthday wish from the bottom of your heart — then blow gently into your microphone (or tap the candles!) to blow them out ✨',
+    micButton: 'Blow Into Mic To Extinguish',
+    micListening: 'Listening… Blow Gently On Your Screen! 🌬️',
+    tapButton: 'Tap To Blow Out Candles',
+    relightButton: 'Light The Birthday Candles Again ✨',
+    revealedTitle: 'Happy Birthday, My Forever Love ♥',
     revealedMessage:
-      'May every single wish inside your heart bloom into reality this year. Loving you is already the greatest wish of my life come true.',
+      'May every single wish inside your beautiful heart bloom into reality this year. Loving you — and calling you my fiancée — is already the greatest wish of my life come true.',
   },
 };

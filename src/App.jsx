@@ -1,9 +1,14 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Heart, Music, VolumeX, Sparkles, ArrowDown } from 'lucide-react';
+import GiftEntranceCurtain from './components/GiftEntranceCurtain';
+import TouchSparkleTrail from './components/TouchSparkleTrail';
 import FloatingPetals from './components/FloatingPetals';
 import LoveEnvelope from './components/LoveEnvelope';
+import RomanticJourney from './components/RomanticJourney';
 import PhotoGallery from './components/PhotoGallery';
-import BirthdayCandleWish from './components/BirthdayCandleWish';
+import ScratchGoldCoupons from './components/ScratchGoldCoupons';
+import StarryConstellation from './components/StarryConstellation';
+import LuxuryBirthdayCake from './components/LuxuryBirthdayCake';
 import { getLoadedPhotos, getCustomAudioTrack } from './utils/loadPhotos';
 import { musicBox } from './utils/romanticMusicBox';
 import { siteContent } from './letterConfig';
@@ -12,38 +17,46 @@ function BunnyHeartCrest() {
   return (
     <svg
       className="bunny-crest-svg"
-      viewBox="0 0 88 88"
+      viewBox="0 0 96 96"
       fill="none"
       aria-hidden="true"
     >
       <circle
-        cx="44"
-        cy="46"
-        r="34"
+        cx="48"
+        cy="50"
+        r="38"
         stroke="currentColor"
-        strokeOpacity="0.32"
-        strokeWidth="1.2"
+        strokeOpacity="0.3"
+        strokeWidth="1.1"
         strokeDasharray="3 3"
       />
-      {/* Subtle minimalist bunny ears above heart */}
-      <path
-        d="M37 31C34.5 20.5 35.8 13.5 39.2 13.5C42.1 13.5 43.3 20.2 43.2 29.5"
+      <circle
+        cx="48"
+        cy="50"
+        r="32"
         stroke="currentColor"
-        strokeWidth="1.7"
+        strokeOpacity="0.18"
+        strokeWidth="0.9"
+      />
+      {/* Delicate bunny ears above heart */}
+      <path
+        d="M40.5 34C37.8 22.8 39.2 15.2 42.8 15.2C45.9 15.2 47.2 22.5 47.1 32.5"
+        stroke="currentColor"
+        strokeWidth="1.75"
         strokeLinecap="round"
       />
       <path
-        d="M51 31C53.5 20.5 52.2 13.5 48.8 13.5C45.9 13.5 44.7 20.2 44.8 29.5"
+        d="M55.5 34C58.2 22.8 56.8 15.2 53.2 15.2C50.1 15.2 48.8 22.5 48.9 32.5"
         stroke="currentColor"
-        strokeWidth="1.7"
+        strokeWidth="1.75"
         strokeLinecap="round"
       />
-      {/* Heart centerpiece */}
+      {/* Centerpiece heart */}
       <path
-        d="M44 65C44 65 26 53 26 39.8C26 34.1 30.5 29.8 36 29.8C39.5 29.8 42.4 31.6 44 34.2C45.6 31.6 48.5 29.8 52 29.8C57.5 29.8 62 34.1 62 39.8C62 53 44 65 44 65Z"
-        fill="rgba(232, 160, 168, 0.22)"
+        d="M48 70C48 70 28.5 57.2 28.5 43.2C28.5 37.1 33.3 32.5 39.2 32.5C43 32.5 46.2 34.5 48 37.3C49.8 34.5 53 32.5 56.8 32.5C62.7 32.5 67.5 37.1 67.5 43.2C67.5 57.2 48 70 48 70Z"
+        fill="rgba(232, 160, 168, 0.24)"
         stroke="currentColor"
-        strokeWidth="1.7"
+        strokeWidth="1.75"
         strokeLinejoin="round"
       />
     </svg>
@@ -67,6 +80,19 @@ export default function App() {
     };
   }, []);
 
+  const startMusicSoftly = () => {
+    if (isMusicPlaying) return;
+    if (customAudioUrl && audioRef.current) {
+      audioRef.current
+        .play()
+        .then(() => setIsMusicPlaying(true))
+        .catch(() => {});
+    } else {
+      musicBox.start();
+      setIsMusicPlaying(true);
+    }
+  };
+
   const toggleMusic = () => {
     if (customAudioUrl && audioRef.current) {
       if (isMusicPlaying) {
@@ -84,19 +110,6 @@ export default function App() {
     }
   };
 
-  const startGentleMusicOnOpen = () => {
-    if (isMusicPlaying) return;
-    if (customAudioUrl && audioRef.current) {
-      audioRef.current
-        .play()
-        .then(() => setIsMusicPlaying(true))
-        .catch(() => {});
-    } else {
-      musicBox.start();
-      setIsMusicPlaying(true);
-    }
-  };
-
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -104,13 +117,20 @@ export default function App() {
 
   return (
     <div className="page-shell">
+      {/* Gift-Box Satin Ribbon Entrance Curtain */}
+      <GiftEntranceCurtain onUnwrap={startMusicSoftly} />
+
+      {/* Interactive Touch & Cursor Heart-Stardust Trail */}
+      <TouchSparkleTrail />
+
+      {/* Ambient Floating Rose Petals & Gold Sparkles */}
       <FloatingPetals />
 
       {customAudioUrl && (
         <audio ref={audioRef} src={customAudioUrl} loop preload="auto" />
       )}
 
-      {/* Floating Top Bar & Soft Melody Toggle */}
+      {/* Floating Glass Header */}
       <header className="top-nav">
         <a href="#top" className="brand-mark">
           <Heart size={14} fill="currentColor" />
@@ -121,7 +141,9 @@ export default function App() {
           type="button"
           className={`music-pill ${isMusicPlaying ? 'is-playing' : ''}`}
           onClick={toggleMusic}
-          aria-label={isMusicPlaying ? 'Pause background melody' : 'Play soft birthday melody'}
+          aria-label={
+            isMusicPlaying ? 'Pause background melody' : 'Play soft birthday melody'
+          }
         >
           {isMusicPlaying ? <Music size={14} /> : <VolumeX size={14} />}
           <span>{isMusicPlaying ? 'Melody Playing' : 'Play Soft Melody'}</span>
@@ -129,8 +151,10 @@ export default function App() {
       </header>
 
       <main id="top">
-        {/* HERO SECTION */}
+        {/* COUTURE HERO SECTION */}
         <section className={`hero-section ${coverPhoto ? 'has-cover' : ''}`}>
+          <div className="hero-aura-glow" aria-hidden="true" />
+
           <div className="hero-content">
             <BunnyHeartCrest />
 
@@ -141,7 +165,9 @@ export default function App() {
 
             <h1 className="hero-title">
               <span className="hero-title-serif">{siteContent.hero.titlePrefix}</span>
-              <span className="hero-title-script">{siteContent.hero.titleHighlight}</span>
+              <span className="hero-title-script shimmer-gold-script">
+                {siteContent.hero.titleHighlight}
+              </span>
             </h1>
 
             <p className="hero-subtitle">{siteContent.hero.subtitle}</p>
@@ -159,8 +185,9 @@ export default function App() {
               <button
                 type="button"
                 className="btn-gold-outline"
-                onClick={() => scrollToSection('our-memories')}
+                onClick={() => scrollToSection('our-journey')}
               >
+                <Sparkles size={15} />
                 {siteContent.hero.secondaryCta}
               </button>
             </div>
@@ -192,32 +219,28 @@ export default function App() {
             onClick={() => scrollToSection('birthday-letter')}
             aria-label="Scroll to birthday letter"
           >
-            <span>Scroll gently</span>
+            <span>Begin your birthday journey</span>
             <ArrowDown size={14} />
           </button>
         </section>
 
-        {/* INTERACTIVE WAX-SEALED LOVE LETTER ENVELOPE */}
-        <LoveEnvelope onFirstOpen={startGentleMusicOnOpen} />
+        {/* CHAPTER I: 3D WAX-SEALED LOVE LETTER ENVELOPE */}
+        <LoveEnvelope onFirstOpen={startMusicSoftly} />
 
-        {/* THREE LITTLE NOTES OF ADORATION */}
-        <section className="reasons-section">
-          <div className="reasons-grid">
-            {siteContent.reasons.map((item, idx) => (
-              <div key={idx} className="reason-card">
-                <span className="reason-number">0{idx + 1}</span>
-                <h3 className="reason-title">{item.title}</h3>
-                <p className="reason-note">{item.note}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        {/* CHAPTER II: ROMANTIC TIMELINE & 6 3D FLIP CARDS */}
+        <RomanticJourney />
 
-        {/* AUTO-LOADING PHOTO MEMORIES GALLERY */}
+        {/* CHAPTER III: AUTO-LOADING POLAROID & HEIRLOOM GALLERY */}
         <PhotoGallery photos={photos} />
 
-        {/* INTERACTIVE BIRTHDAY CANDLE WISH */}
-        <BirthdayCandleWish />
+        {/* CHAPTER IV: REAL FINGER-SCRATCHABLE 24K GOLD FOIL LOVE VOUCHERS */}
+        <ScratchGoldCoupons />
+
+        {/* CHAPTER V: VELVET TWILIGHT STARRY HEART CONSTELLATION */}
+        <StarryConstellation />
+
+        {/* FINALE: 3-TIER FLORAL BIRTHDAY CAKE WITH REAL MIC BLOW-OUT */}
+        <LuxuryBirthdayCake />
       </main>
 
       <footer className="romantic-footer">
