@@ -39,7 +39,7 @@ export const siteContent = {
     paragraphs: [
       'Happy Birthday to the woman who holds my whole heart, my sweetest peace, and my brightest tomorrow. Looking at you and knowing I get to call you my fiancée still feels like the softest, happiest dream come true.',
       'You bring warmth into every room you walk into and magic into the smallest, quietest moments of my life. Your laugh is my favorite sound, your smile is my favorite sight, and your heart is my favorite place to come home to.',
-      'Thank you for loving me the way you do, for walking beside me, and for choosing to build forever with me. As we step closer to all the chapters waiting ahead of us, I promise to keep cherishing you, celebrating you, and making you feel just as adored every single day as you are today.',
+      'Thank you for saying “Yes” to me, for every endless phone call, every meeting, our sweet little trip together, and for choosing to build forever with me. Knowing this is your very last birthday as my fiancée — and that in just two short months I finally get to call you my wife — fills my heart with more happiness than words can hold. I promise to keep cherishing you and making you feel just as adored every single day of our married life as you are today.',
       'May this year bring you endless joy, gentle mornings, unforgettable adventures, and every dream your beautiful heart holds.',
     ],
     closing: 'Forever & always yours,',
@@ -49,30 +49,35 @@ export const siteContent = {
   },
 
   journey: {
-    sectionLabel: 'Chapter II • Written In Our Stars',
-    heading: 'From First Hello To Forever',
+    sectionLabel: 'Chapter II • Destined For Each Other',
+    heading: 'From Our First “Yes” To Two Months Until Forever',
     subheading:
-      'Every chapter of my life became brighter the moment you walked into it.',
+      'What began with two families’ blessing quietly became the greatest love story of my life.',
     milestones: [
       {
-        chapter: 'The Beginning',
-        title: 'The Moment My World Changed',
-        text: 'Before I even knew all the chapters waiting ahead of us, something quiet inside my heart already knew you were extraordinary.',
+        chapter: 'The First Glance & Two “Yeses”',
+        title: 'The Day I Saw You & Both Our Hearts Said Yes',
+        text: 'What started as an arranged proposal felt like quiet destiny the moment I saw you. Hearing that we both said “Yes” was the best beginning I could have ever wished for.',
       },
       {
-        chapter: 'Falling Deeper',
-        title: 'Every Laugh & Quiet Conversation',
-        text: 'Somewhere between our longest talks and our simplest moments together, you became my favorite part of every single day.',
+        chapter: 'Texts & Endless Calls',
+        title: 'From First Messages To Hours On The Phone',
+        text: 'Shy hello messages soon turned into endless conversations and phone calls where hours flew by like minutes. Somewhere between waiting for your name to light up my screen and hearing your laugh, our match turned into falling deeply in love.',
       },
       {
-        chapter: 'My Fiancée',
-        title: 'The Greatest Yes Of My Life',
-        text: 'Getting to call you my fiancée is my proudest joy — a promise that the best days of our lives are the ones we are building side by side.',
+        chapter: 'Meetings & Our Little Trip',
+        title: 'Stepping Out Together & Making Real Memories',
+        text: 'Every time we met — and especially on our little trip together — my heart grew even more certain. Every drive, every smile across from me, and every moment beside you showed me that you are my sweetest peace and my favorite person.',
       },
       {
-        chapter: 'Today & Forever',
-        title: 'A Lifetime Of Birthdays Together',
-        text: 'Today I celebrate you — and every year from now on, I get to stand right beside you cheering for every dream in your heart.',
+        chapter: 'Today • Your Special Day',
+        title: 'Your Last Birthday As My Fiancée ♥',
+        text: 'Today I celebrate the day my favorite soul was born — on your very last birthday as my fiancée, before every birthday ahead of us is spent side by side as husband and wife.',
+      },
+      {
+        chapter: 'Two Months To Go • Our Wedding',
+        title: 'Counting Down Two Months Until You’re My Wife',
+        text: 'Just two short months stand between today and the day we get married. I cannot wait to hold your hand, step into our new life together, and cherish you every single day forever.',
       },
     ],
     flipSectionTitle: 'Six Little Truths About Loving You',
@@ -92,21 +97,21 @@ export const siteContent = {
       },
       {
         frontLabel: '03',
-        frontTitle: 'Your Laugh',
+        frontTitle: 'Our Endless Calls',
         backText:
-          'Making you laugh — that genuine, carefree laugh that lights up your eyes — will forever be my favorite mission in life.',
+          'Even after hours of talking on the phone, hanging up is still the hardest part — hearing your voice and laugh is my favorite part of every day.',
       },
       {
         frontLabel: '04',
         frontTitle: 'My Safe Place',
         backText:
-          'Home stopped being a place on a map the day I met you. Wherever you are, right beside you is where I belong.',
+          'From our meetings to our little trip together, right beside you already feels like the warmest, happiest home I have ever known.',
       },
       {
         frontLabel: '05',
-        frontTitle: 'My Fiancée',
+        frontTitle: 'My Soon-To-Be Wife',
         backText:
-          'Every time I think of our future together, my heart fills with the quietest, deepest gratitude that I get to walk through life holding your hand.',
+          'Counting down these next two months until our wedding day fills my heart with pure gratitude that destiny chose you to be my forever.',
       },
       {
         frontLabel: '06',
